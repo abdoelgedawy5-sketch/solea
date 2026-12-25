@@ -1,8 +1,13 @@
 /* Soléa — product grid renderer.
  *
- * The cards are built from data/products.json (via data/products.js, produced by
- * `node build.js`). Nothing about a product — name, price, photo, order link —
- * is written in the HTML: change the JSON, run the build, the page follows.
+ * The cards are built from data/products.json. Nothing about a product — name,
+ * price, photo, order link — is written in the HTML.
+ *
+ * Served over http(s), the page reads data/products.json itself on every load, so
+ * an edit to that file (GitHub's web editor included) shows up on the next visit
+ * with no build step. Opened straight from the folder, browsers block that fetch,
+ * so the built copy in data/products.js is used instead — run `node build.js`
+ * after editing the JSON in that case.
  */
 (function () {
   'use strict';
@@ -76,13 +81,20 @@
     wireTouch(grid);
   }
 
-  if (window.SOLEA_PRODUCTS) { render(window.SOLEA_PRODUCTS); return; }
+  function fallback() {
+    if (window.SOLEA_PRODUCTS) { render(window.SOLEA_PRODUCTS); return; }
+    grid.innerHTML = '<li class="card card--empty">مش قادرين نحمّل المنتجات — افتح الصفحة من فولدر الموقع كامل.</li>';
+  }
 
-  // fallback for a served copy where data/products.js has not been built yet
-  fetch('data/products.json')
-    .then(function (r) { return r.json(); })
-    .then(render)
-    .catch(function () {
-      grid.innerHTML = '<li class="card card--empty">مش قادرين نحمّل المنتجات — افتح الصفحة من فولدر الموقع كامل.</li>';
-    });
+  // file:// — no fetch, use the built copy
+  if (location.protocol === 'file:') { fallback(); return; }
+
+  // served — the JSON is the source of truth; the cache-buster makes an edit show up
+  fetch('data/products.json?v=' + Date.now(), { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(function (data) {
+      if (!data || !Array.isArray(data.products) || !data.products.length) throw new Error('empty');
+      render(data);
+    })
+    .catch(fallback);
 })();
