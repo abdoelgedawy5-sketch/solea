@@ -3,14 +3,14 @@
   "whatsapp": "201080237250",
   "instagram": "Solea.egy",
   "currency": { "ar": "جنيه", "code": "EGP" },
-  "collection": { "price": 400, "count": 10 },
+  "collection": { "price": 395, "count": 10 },
   "products": [
     {
       "id": "passport",
       "name": "Graduation Passport",
       "sub": "(with Ticket)",
       "ar": "باسبورت التخرّج (مع التذكرة)",
-      "price": 45,
+      "price": 40,
       "image": "assets/products/passport.jpg"
     },
     {
