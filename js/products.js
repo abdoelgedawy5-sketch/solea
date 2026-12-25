@@ -72,7 +72,32 @@
     });
   }
 
+  function collectionHref(data, c) {
+    var msg = 'أهلاً ' + (data.brand || 'Soléa') + ' 👋 عايز أطلب: The Full Collection — ' +
+      c.price + ' ' + (data.currency && data.currency.code ? data.currency.code : 'EGP');
+    return 'https://wa.me/' + data.whatsapp + '?text=' + encodeURIComponent(msg);
+  }
+
+  // the collection block in the hero follows the same file as the cards
+  function applyCollection(data) {
+    var c = data.collection || {};
+    if (c.price != null) {
+      Array.prototype.forEach.call(document.querySelectorAll('[data-collection-price]'), function (el) {
+        el.textContent = c.price;
+      });
+      Array.prototype.forEach.call(document.querySelectorAll('[data-collection-order]'), function (a) {
+        a.href = collectionHref(data, c);
+      });
+    }
+    if (c.count != null) {
+      Array.prototype.forEach.call(document.querySelectorAll('[data-collection-count]'), function (el) {
+        el.textContent = c.count;
+      });
+    }
+  }
+
   function render(data) {
+    applyCollection(data);
     grid.innerHTML = '';
     var frag = document.createDocumentFragment();
     data.products.forEach(function (p, i) { frag.appendChild(card(p, data, i)); });
