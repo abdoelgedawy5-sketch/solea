@@ -7,7 +7,7 @@ window.SOLEA_PRODUCTS = {
     "code": "EGP"
   },
   "collection": {
-    "price": 400,
+    "price": 415,
     "count": 10
   },
   "products": [
@@ -16,7 +16,7 @@ window.SOLEA_PRODUCTS = {
       "name": "Graduation Passport",
       "sub": "(with Ticket)",
       "ar": "باسبورت التخرّج (مع التذكرة)",
-      "price": 45,
+      "price": 40,
       "image": "assets/products/passport.jpg"
     },
     {
